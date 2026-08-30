@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameCheck - Can Your PC Run It?</title>
+    <meta name="description" content="Check PC game requirements, compare hardware, and discover whether your PC can run your favorite games.">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b0f19;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        header {
+            border-bottom: 1px solid #222938;
+            background: #0b0f19;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            max-width: 1150px;
+            margin: auto;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #7c5cff;
+        }
+
+        nav a {
+            color: #b9c0d0;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .hero {
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+            padding: 95px 20px 70px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #171326;
+            border: 1px solid #32275e;
+            color: #a996ff;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 72px);
+            line-height: 1.05;
+            letter-spacing: -3px;
+            margin-bottom: 22px;
+        }
+
+        .gradient {
+            background: linear-gradient(90deg, #8b6cff, #42d8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #a9b1c2;
+            font-size: 18px;
+        }
+
+        .search-box {
+            max-width: 650px;
+            margin: 35px auto 0;
+            display: flex;
+            background: #151a27;
+            border: 1px solid #30374a;
+            padding: 7px;
+            border-radius: 14px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            border: none;
+            background: #7658ff;
+            color: white;
+            padding: 0 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #6042e8;
+        }
+
+        #searchResult {
+            margin-top: 18px;
+            color: #aeb6c8;
+            min-height: 25px;
+        }
+
+        .section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 55px 20px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+        }
+
+        .section-title a {
+            color: #9380ff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .games {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .game-card {
+            background: #121723;
+            border: 1px solid #242b3b;
+            border-radius: 14px;
+            padding: 22px;
+            transition: 0.25s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #6350c9;
+        }
+
+        .game-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .game-card h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .game-card p {
+            color: #8992a6;
+            font-size: 13px;
+        }
+
+        .tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .tool-card {
+            background: linear-gradient(145deg, #151b29, #10141e);
+            border: 1px solid #292f40;
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .tool-card .icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .tool-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .tool-card p {
+            color: #929bad;
+            font-size: 14px;
+        }
+
+        .cta {
+            max-width: 1050px;
+            margin: 30px auto 80px;
+            padding: 55px 25px;
+            text-align: center;
+            border: 1px solid #30295a;
+            background: #131226;
+            border-radius: 20px;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #9ba3b5;
+            margin-bottom: 22px;
+        }
+
+        .cta button {
+            border: none;
+            background: #7658ff;
+            color: white;
+            padding: 13px 24px;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            border-top: 1px solid #222938;
+            padding: 35px 20px;
+            text-align: center;
+            color: #727b8e;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            nav {
+                display: none;
+            }
+
+            .games {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tools {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .games {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .search-box button {
+                padding: 13px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="logo">Game<span>Check</span></div>
+
+        <nav>
+            <a href="#games">Games</a>
+            <a href="#tools">Tools</a>
+            <a href="#guides">Guides</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="badge">🎮 Gaming & PC Performance</div>
+
+        <h1>
+            Can your PC<br>
+            <span class="gradient">run the game?</span>
+        </h1>
+
+        <p>
+            Check game requirements, explore PC hardware,
+            and discover what you need for your next gaming adventure.
+        </p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="gameSearch"
+                placeholder="Search a game... e.g. GTA 6"
+            >
+
+            <button onclick="searchGame()">Check Game</button>
+        </div>
+
+        <div id="searchResult"></div>
+    </section>
+
+
+    <section class="section" id="games">
+
+        <div class="section-title">
+            <h2>🔥 Popular Games</h2>
+            <a href="#">View all →</a>
+        </div>
+
+        <div class="games">
+
+            <div class="game-card">
+                <div class="game-icon">🚗</div>
+                <h3>GTA 6</h3>
+                <p>Game requirements & PC performance</p>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🤠</div>
+                <h3>Red Dead Redemption 2</h3>
+                <p>Requirements & performance guide</p>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🏗️</div>
+                <h3>Fortnite</h3>
+                <p>PC requirements & FPS tips</p>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🎯</div>
+                <h3>Valorant</h3>
+                <p>Low-end PC performance guide</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="section" id="tools">
+
+        <div class="section-title">
+            <h2>🛠️ Useful Tools</h2>
+        </div>
+
+        <div class="tools">
+
+            <div class="tool-card">
+                <div class="icon">🖥️</div>
+                <h3>Can I Run It?</h3>
+                <p>
+                    Enter your PC specifications and compare them
+                    with the requirements of your favorite games.
+                </p>
+            </div>
+
+            <div class="tool-card">
+                <div class="icon">⚡</div>
+                <h3>FPS Estimator</h3>
+                <p>
+                    Estimate gaming performance based on your
+                    CPU, GPU, RAM and game settings.
+                </p>
+            </div>
+
+            <div class="tool-card">
+                <div class="icon">💾</div>
+                <h3>RAM Calculator</h3>
+                <p>
+                    Find out how much memory you need for gaming,
+                    streaming and everyday tasks.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="section" id="guides">
+
+        <div class="section-title">
+            <h2>📚 Gaming Guides</h2>
+            <a href="#">View guides →</a>
+        </div>
+
+        <div class="games">
+
+            <div class="game-card">
+                <div class="game-icon">💻</div>
+                <h3>8GB vs 16GB RAM</h3>
+                <p>Which is better for modern gaming?</p>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🎮</div>
+                <h3>Best GPU for 1080p</h3>
+                <p>Understanding graphics performance</p>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🚀</div>
+                <h3>How to Increase FPS</h3>
+                <p>Simple ways to improve PC gaming performance</p>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">⚙️</div>
+                <h3>CPU vs GPU</h3>
+                <p>What actually matters for gaming?</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="cta">
+
+        <h2>Know before you play.</h2>
+
+        <p>
+            GameCheck is being built to make PC gaming requirements
+            simple and easy to understand.
+        </p>
+
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            Check a Game
+        </button>
+
+    </section>
+
+</main>
+
+
+<footer>
+    © 2026 GameCheck. Gaming guides and PC performance information.
+</footer>
+
+
+<script>
+
+function searchGame() {
+
+    const input = document
+        .getElementById("gameSearch")
+        .value
+        .trim();
+
+    const result = document.getElementById("searchResult");
+
+    if (input === "") {
+        result.innerHTML = "Please enter a game name.";
+        return;
+    }
+
+    result.innerHTML =
+        "🔍 Searching for <strong>" +
+        input +
+        "</strong>... Game checking will be available soon!";
+
+}
+
+</script>
+
+</body>
+</html>
